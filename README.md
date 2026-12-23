@@ -27,11 +27,11 @@ This makes the web video, stills, colour strip and skim sheet, and adds the film
 
 ## Link to one film
 
-Every film has its own address, for example `yoursite.com/#film=late-night-guest`.
+Every film has its own address, for example https://vishnuvijayfilms.github.io/#film=late-night-guest.
 
 ## Put changes online
 
-The site is published from this folder with GitHub Pages. After changing something:
+The site is published from this folder with GitHub Pages at https://vishnuvijayfilms.github.io/. After changing something:
 
 ```bash
 git add -A && git commit -m "Update site" && git push
