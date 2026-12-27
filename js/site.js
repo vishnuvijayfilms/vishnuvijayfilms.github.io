@@ -1,6 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const FILMS = window.FILMS, REEL = window.REEL, byId = Object.fromEntries(FILMS.map(f => [f.id, f]));
+  // Work made in Qatar comes first, then everything else, each from newest to oldest.
+  const FILMS = [...window.FILMS].sort((a, b) => (b.qatar || 0) - (a.qatar || 0) || b.date.localeCompare(a.date)), REEL = window.REEL, byId = Object.fromEntries(FILMS.map(f => [f.id, f]));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(hover: none)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -11,7 +12,7 @@
   const tall = f => f.h > f.w;
   const url = (dir, f, ext = 'webp') => `media/${dir}/${f.id}.${ext}`;
 
-  // FILMS is in date order, so the strip reads left to right through the years.
+  // The strip, the wall and the player's Next button all follow that order.
   let total = 0;
   FILMS.forEach(f => { f.at = total; total += f.d; });
   const locate = T => { T = clamp(T, 0, total - .05); const f = FILMS.find(f => T < f.at + f.d); return [f, T - f.at]; };
@@ -196,7 +197,7 @@
 
   /* ---------- every film ---------- */
   const wall = $('#wall'), filters = $('#filters'); let pick = '';
-  const cards = [...FILMS].reverse().map(f => {
+  const cards = FILMS.map(f => {
     const li = el('li'), a = el('a'); a.href = '#film=' + f.id;
     a.innerHTML = `<span class="shot" style="aspect-ratio:${f.w}/${f.h}"><img loading="lazy" decoding="async" alt="" src="media/posters/${f.id}-s.webp"><span class="tile"></span></span><span class="strip" style="background-image:url('${url('strips', f)}')"><span class="head"></span></span><span class="cap"><b>${esc(f.title)}</b>${esc(f.client)}, ${year(f)}</span>`;
     const shot = $('.shot', a), t = $('.tile', a), head = $('.head', a);
@@ -224,9 +225,10 @@
   new ResizeObserver(() => { if (wall.clientWidth !== lastW) { lastW = wall.clientWidth; layout(); } }).observe(wall);
 
   const count = {}; FILMS.forEach(f => count[f.client] = (count[f.client] || 0) + 1);
-  const say = { films: FILMS.length, brands: Object.keys(count).length, from: year(FILMS[0]), to: year(FILMS.at(-1)), minutes: Math.floor(total / 60) };
+  const years = FILMS.map(year).sort();
+  const say = { films: FILMS.length, brands: Object.keys(count).length, from: years[0], to: years.at(-1), minutes: Math.floor(total / 60) };
   $$('[data-say]').forEach(n => n.textContent = say[n.dataset.say]);
-  [['', 'All films', FILMS.length], ...Object.entries(count).sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, c, n])].forEach(([key, label, n]) => {
+  [['', 'All films', FILMS.length], ...Object.entries(count).map(([c, n]) => [c, c, n])].forEach(([key, label, n]) => {
     const b = el('button', '', `${esc(label)}<sup>${n}</sup>`); b.type = 'button'; b.setAttribute('aria-pressed', key === pick);
     b.setAttribute('aria-label', `${label}, ${n} film${n > 1 ? 's' : ''}`);
     b.onclick = () => {

@@ -14,7 +14,7 @@ then go to http://localhost:4327
 |---|---|
 | Email, WhatsApp, Instagram | `js/contact.js` |
 | Film titles, brands, dates | `js/films.js` |
-| The seven selected films and their text | `index.html` |
+| The selected films and their text | `index.html` |
 | Opening reel | `media/reel.mp4` (wide) and `media/reel-tall.mp4` (phones), plus the shot list `REEL` at the end of `js/films.js` |
 
 ## Add a film
@@ -23,7 +23,7 @@ then go to http://localhost:4327
 python3 tools/add_film.py "/path/to/film.mov" --title "Film title" --client "Brand" --date 2027-01-15 --poster 12
 ```
 
-This makes the web video, stills, colour strip and skim sheet, and adds the film to the page. The counts on the front page update themselves. It needs ffmpeg.
+This makes the web video, stills, colour strip and skim sheet, and adds the film to the page. Add `--qatar` for work made in Qatar: those films come first, then everything else, each from newest to oldest. The counts on the front page update themselves. It needs ffmpeg.
 
 ## Link to one film
 

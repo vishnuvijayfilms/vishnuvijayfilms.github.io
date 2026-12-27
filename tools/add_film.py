@@ -2,6 +2,7 @@
 
   python3 tools/add_film.py "/path/to/film.mov" --title "Film title" --client "Brand" --date 2027-01-15
 
+Add --qatar for work made in Qatar: those films come first on the site.
 Optional: --id short-name   --ml "Malayalam title"   --poster 12.5 (second to use as the still)
 Needs ffmpeg. Makes the web video, stills, colour strip and skim sheet, then adds the film to js/films.js."""
 import argparse, json, math, os, re, subprocess
@@ -14,6 +15,7 @@ a.add_argument('--date', required=True)
 a.add_argument('--id')
 a.add_argument('--ml', default='')
 a.add_argument('--poster', type=float)
+a.add_argument('--qatar', action='store_true')
 a.add_argument('--site', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 a = a.parse_args()
 
@@ -66,7 +68,7 @@ for name, width in ((s, 1080 if tall else 1600), (s + '-s', 480 if tall else 720
 
 c = [raw[i:i + 3].hex() for i in range(0, len(raw), 3)][:n]
 c += c[-1:] * (n - len(c))
-rows.append(dict(id=s, title=a.title, ml=a.ml, client=a.client, date=a.date,
+rows.append(dict(id=s, **({'qatar': 1} if a.qatar else {}), title=a.title, ml=a.ml, client=a.client, date=a.date,
                  w=w, h=h, d=round(d, 2), n=n, tw=tw, th=th, c=''.join(c)))
 rows.sort(key=lambda r: r['date'])
 with open(js, 'w', encoding='utf-8') as f:
