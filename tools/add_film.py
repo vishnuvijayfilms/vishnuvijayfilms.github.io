@@ -6,6 +6,7 @@ Add --qatar for work made in Qatar: those films come first on the site.
 Optional: --id short-name   --ml "Malayalam title"   --poster 12.5 (second to use as the still)
 Needs ffmpeg. Makes the web video, stills, colour strip and skim sheet, then adds the film to js/films.js."""
 import argparse, json, math, os, re, subprocess
+from stamp import stamp
 
 a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 a.add_argument('file')
@@ -73,4 +74,5 @@ rows.append(dict(id=s, **({'qatar': 1} if a.qatar else {}), title=a.title, ml=a.
 rows.sort(key=lambda r: r['date'])
 with open(js, 'w', encoding='utf-8') as f:
     f.write(head + ',\n'.join('  ' + json.dumps(r, ensure_ascii=False) for r in rows) + tail)
+stamp(a.site)
 print(f'Added "{a.title}". {len(rows)} films on the site.')

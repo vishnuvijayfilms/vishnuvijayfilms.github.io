@@ -2,6 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   // Work made in Qatar comes first, then everything else, each from newest to oldest.
   const FILMS = [...window.FILMS].sort((a, b) => (b.qatar || 0) - (a.qatar || 0) || b.date.localeCompare(a.date)), REEL = window.REEL, byId = Object.fromEntries(FILMS.map(f => [f.id, f]));
+  const tag = new URL(document.currentScript.src).search;    // version set by tools/stamp.py, keeps the reel matched to its cut list
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(hover: none)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -102,7 +103,7 @@
   let shape;
   const setReel = () => {
     const s = portrait() ? 'reel-tall' : 'reel'; if (s === shape) return; shape = s;
-    reel.poster = `media/${s}.webp`; reel.src = `media/${s}.mp4`; if (!paused) reel.play().catch(() => {});
+    reel.poster = `media/${s}.webp${tag}`; reel.src = `media/${s}.mp4${tag}`; if (!paused) reel.play().catch(() => {});
   };
   let paused = calm;
   const toggle = $('#reelToggle');
@@ -168,6 +169,7 @@
 
   $$('.frame').forEach(box => {
     const host = box.dataset.film ? box : box.closest('.scene'), f = byId[host.dataset.film], start = +host.dataset.in;
+    if (!f) return box.remove();
     box.classList.toggle('up', tall(f));
     const shot = el('a', 'shot'); shot.href = '#film=' + f.id; shot.setAttribute('aria-label', `Watch ${f.title}, ${f.client}`);
     shot.style.aspectRatio = `${f.w}/${f.h}`; shot.style.backgroundImage = `url("${url('posters', f)}")`;

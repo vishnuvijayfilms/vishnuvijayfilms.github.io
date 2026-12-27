@@ -34,7 +34,7 @@ Every film has its own address, for example https://vishnuvijayfilms.github.io/#
 The site is published from this folder with GitHub Pages at https://vishnuvijayfilms.github.io/. After changing something:
 
 ```bash
-git add -A && git commit -m "Update site" && git push
+python3 tools/stamp.py && git add -A && git commit -m "Update site" && git push
 ```
 
 The live site updates within about 10 minutes. Limits: 1 GB for the whole site (it is about 650 MB now), 100 MB for one file, and about 100 GB of viewing a month.
